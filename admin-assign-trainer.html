@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assign Trainer - PowerFit Gym</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">🏋️ PowerFit Gym</div>
+      <ul class="nav-links">
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Trainers</a></li>
+        <li><a href="#">Settings</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">PowerFit</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="admin-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link">👥 Members</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link">🏋️ Trainers</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="admin-assign-trainer.html" class="sidebar-link active">🧑‍🏫 Assign Trainer</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="admin-add-member.html" class="sidebar-link">➕ Add Member</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="admin-add-trainer.html" class="sidebar-link">➕ Add Trainer</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="admin-reports.html" class="sidebar-link">📈 Reports</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link">⚙️ Settings</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="login.html" class="sidebar-link">🚪 Logout</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="flex-between">
+        <div class="breadcrumb">
+          <a href="admin-dashboard.html">Dashboard</a> / <span>Assign Trainer</span>
+        </div>
+        <div class="flex" style="gap: 1rem;">
+          <div class="profile-circle sm">👤</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.875rem;">Admin User</div>
+            <div style="font-size: 0.75rem; color: #6b7280;">System Administrator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Assign Trainer</h1>
+      
+      <div class="card" style="max-width: 900px;">
+        <form>
+          <!-- MEMBER INFORMATION SECTION -->
+          <div class="form-section">
+            <h3>Member Information</h3>
+
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="member-name">Member Name</label>
+                <select id="member-name" name="member-name" required>
+                  <option value="">Select Member</option>
+                  <option value="john-anderson">John Anderson</option>
+                  <option value="sarah-williams">Sarah Williams</option>
+                  <option value="emily-brown">Emily Brown</option>
+                  <option value="michael-davis">Michael Davis</option>
+                  <option value="david-lee">David Lee</option>
+                  <option value="jessica-taylor">Jessica Taylor</option>
+                </select>
+              </div>
+              <div>
+                <label for="member-id">Member ID</label>
+                <input type="text" id="member-id" name="member-id" value="M-1034" readonly>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fitness-goal">Fitness Goal</label>
+              <select id="fitness-goal" name="fitness-goal" required>
+                <option value="">Select Fitness Goal</option>
+                <option value="weight-loss">Weight Loss</option>
+                <option value="muscle-gain">Muscle Gain</option>
+                <option value="fitness">General Fitness</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TRAINER INFORMATION SECTION -->
+          <div class="form-section">
+            <h3>Trainer Information</h3>
+
+            <div class="form-group">
+              <label for="trainer-name">Trainer Name</label>
+              <select id="trainer-name" name="trainer-name" required>
+                <option value="">Select Trainer</option>
+                <option value="john-smith">John Smith - Strength Training</option>
+                <option value="sarah-johnson">Sarah Johnson - Cardio & Endurance</option>
+                <option value="michael-chen">Michael Chen - Yoga & Flexibility</option>
+                <option value="emma-wilson">Emma Wilson - Group Fitness</option>
+                <option value="james-martinez">James Martinez - Martial Arts</option>
+                <option value="lisa-anderson">Lisa Anderson - Swimming Coach</option>
+              </select>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div>
+                <label for="specialization">Specialization</label>
+                <input type="text" id="specialization" name="specialization" placeholder="e.g., Strength & Conditioning">
+              </div>
+              <div>
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability" required>
+                  <option value="">Select Availability</option>
+                  <option value="morning">Morning (6 AM - 12 PM)</option>
+                  <option value="evening">Evening (4 PM - 10 PM)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRAINING DETAILS SECTION -->
+          <div class="form-section">
+            <h3>Training Details</h3>
+
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="training-type">Training Type</label>
+                <select id="training-type" name="training-type" required>
+                  <option value="">Select Training Type</option>
+                  <option value="personal">Personal Training</option>
+                  <option value="group">Group Training</option>
+                </select>
+              </div>
+              <div>
+                <label for="sessions-per-week">Session Days per Week</label>
+                <select id="sessions-per-week" name="sessions-per-week" required>
+                  <option value="">Select Days</option>
+                  <option value="2">2 Days</option>
+                  <option value="3">3 Days</option>
+                  <option value="4">4 Days</option>
+                  <option value="5">5 Days</option>
+                  <option value="6">6 Days</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div>
+                <label for="start-date">Start Date</label>
+                <input type="date" id="start-date" name="start-date" required>
+              </div>
+              <div>
+                <label for="end-date">End Date</label>
+                <input type="date" id="end-date" name="end-date" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">Assign Trainer</button>
+            <button type="reset" class="btn btn-secondary btn-lg" style="flex: 1;">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

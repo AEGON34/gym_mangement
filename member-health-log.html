@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Health Progress - PowerFit Gym</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">🏋️ PowerFit Gym</div>
+      <ul class="nav-links">
+        <li><a href="member-dashboard.html">Dashboard</a></li>
+        <li><a href="member-workout-day.html">My Workouts</a></li>
+        <li><a href="member-progress.html">Progress</a></li>
+        <li><a href="member-health-log.html">Health Log</a></li>
+        <li><a href="member-chat.html">Chat</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main style="padding-top: 80px;">
+    <div class="container">
+      <h1>Log Health Progress</h1>
+      <p style="color: #6b7280; margin-bottom: 2rem;">Track your daily health metrics, vitals, and wellness indicators</p>
+
+      <!-- QUICK HEALTH STATS -->
+      <div class="grid-4" style="margin-bottom: 2rem;">
+        <div class="stat-card">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">❤️</div>
+          <div class="stat-number">72 bpm</div>
+          <div class="stat-label">Resting Heart Rate</div>
+        </div>
+        <div class="stat-card success">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">😴</div>
+          <div class="stat-number">7.5 hrs</div>
+          <div class="stat-label">Avg Sleep</div>
+        </div>
+        <div class="stat-card warning">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💧</div>
+          <div class="stat-number">2.5 L</div>
+          <div class="stat-label">Daily Water Intake</div>
+        </div>
+        <div class="stat-card info">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔥</div>
+          <div class="stat-number">2,200</div>
+          <div class="stat-label">Avg Daily Calories</div>
+        </div>
+      </div>
+      
+      <div class="grid-2" style="gap: 2rem;">
+        <!-- LOG NEW HEALTH ENTRY -->
+        <div class="card">
+          <h3 style="margin-bottom: 1.5rem;">📝 Log Today's Health Data</h3>
+          <form>
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="log-date">Date</label>
+              <input type="date" id="log-date" name="log-date" value="2026-01-14">
+            </div>
+
+            <!-- VITALS SECTION -->
+            <h4 style="margin-bottom: 1rem; color: #6b7280; font-size: 0.875rem; text-transform: uppercase;">Vital Signs</h4>
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="blood-pressure-sys">Blood Pressure (Systolic)</label>
+                <input type="number" id="blood-pressure-sys" name="blood-pressure-sys" placeholder="120">
+              </div>
+              <div>
+                <label for="blood-pressure-dia">Blood Pressure (Diastolic)</label>
+                <input type="number" id="blood-pressure-dia" name="blood-pressure-dia" placeholder="80">
+              </div>
+            </div>
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="heart-rate">Resting Heart Rate (bpm)</label>
+                <input type="number" id="heart-rate" name="heart-rate" placeholder="72">
+              </div>
+              <div>
+                <label for="blood-sugar">Blood Sugar (mg/dL)</label>
+                <input type="number" id="blood-sugar" name="blood-sugar" placeholder="95">
+              </div>
+            </div>
+
+            <!-- SLEEP & RECOVERY -->
+            <h4 style="margin-bottom: 1rem; color: #6b7280; font-size: 0.875rem; text-transform: uppercase;">Sleep & Recovery</h4>
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="sleep-hours">Hours of Sleep</label>
+                <input type="number" id="sleep-hours" name="sleep-hours" placeholder="7.5" step="0.5">
+              </div>
+              <div>
+                <label for="sleep-quality">Sleep Quality</label>
+                <select id="sleep-quality" name="sleep-quality">
+                  <option value="">Select Quality</option>
+                  <option value="excellent">Excellent - Woke up refreshed</option>
+                  <option value="good">Good - Slept well</option>
+                  <option value="fair">Fair - Some disturbances</option>
+                  <option value="poor">Poor - Restless night</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- NUTRITION & HYDRATION -->
+            <h4 style="margin-bottom: 1rem; color: #6b7280; font-size: 0.875rem; text-transform: uppercase;">Nutrition & Hydration</h4>
+            <div class="form-row form-row-3" style="margin-bottom: 1rem;">
+              <div>
+                <label for="water-intake">Water Intake (Liters)</label>
+                <input type="number" id="water-intake" name="water-intake" placeholder="2.5" step="0.1">
+              </div>
+              <div>
+                <label for="calories">Calories Consumed</label>
+                <input type="number" id="calories" name="calories" placeholder="2200">
+              </div>
+              <div>
+                <label for="protein">Protein (grams)</label>
+                <input type="number" id="protein" name="protein" placeholder="150">
+              </div>
+            </div>
+
+            <!-- ENERGY & MOOD -->
+            <h4 style="margin-bottom: 1rem; color: #6b7280; font-size: 0.875rem; text-transform: uppercase;">Energy & Mood</h4>
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="energy-level">Energy Level</label>
+                <select id="energy-level" name="energy-level">
+                  <option value="">Select Level</option>
+                  <option value="high">🔋 High - Very energetic</option>
+                  <option value="moderate">⚡ Moderate - Normal energy</option>
+                  <option value="low">🪫 Low - Feeling tired</option>
+                  <option value="exhausted">😴 Exhausted - Very fatigued</option>
+                </select>
+              </div>
+              <div>
+                <label for="mood">Overall Mood</label>
+                <select id="mood" name="mood">
+                  <option value="">Select Mood</option>
+                  <option value="great">😄 Great - Feeling amazing</option>
+                  <option value="good">🙂 Good - Positive</option>
+                  <option value="neutral">😐 Neutral - Average</option>
+                  <option value="stressed">😰 Stressed - Under pressure</option>
+                  <option value="low">😔 Low - Feeling down</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- PHYSICAL SYMPTOMS -->
+            <h4 style="margin-bottom: 1rem; color: #6b7280; font-size: 0.875rem; text-transform: uppercase;">Physical Status</h4>
+            <div class="form-row form-row-2" style="margin-bottom: 1rem;">
+              <div>
+                <label for="muscle-soreness">Muscle Soreness</label>
+                <select id="muscle-soreness" name="muscle-soreness">
+                  <option value="">Select Level</option>
+                  <option value="none">None - No soreness</option>
+                  <option value="mild">Mild - Slight discomfort</option>
+                  <option value="moderate">Moderate - Noticeable soreness</option>
+                  <option value="severe">Severe - Very sore</option>
+                </select>
+              </div>
+              <div>
+                <label for="stress-level">Stress Level</label>
+                <select id="stress-level" name="stress-level">
+                  <option value="">Select Level</option>
+                  <option value="low">Low - Relaxed</option>
+                  <option value="moderate">Moderate - Some stress</option>
+                  <option value="high">High - Very stressed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="health-notes">Notes (optional)</label>
+              <textarea id="health-notes" name="health-notes" rows="3" placeholder="Any symptoms, concerns, or observations? (headaches, digestion, injuries, etc.)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Health Entry</button>
+          </form>
+        </div>
+
+        <!-- RECENT HEALTH LOGS -->
+        <div class="card">
+          <h3 style="margin-bottom: 1.5rem;">📊 Recent Health Logs</h3>
+          
+          <!-- Log Entry 1 - Today -->
+          <div class="card card-no-hover" style="margin-bottom: 1rem; border-left: 4px solid #10b981;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+              <div>
+                <p style="font-weight: 600; margin-bottom: 0.25rem;">January 14, 2026</p>
+                <p style="font-size: 0.875rem; color: #6b7280;">Today</p>
+              </div>
+              <span class="badge badge-success">Latest</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.875rem;">
+              <div><strong>BP:</strong> 118/76 mmHg</div>
+              <div><strong>Heart Rate:</strong> 70 bpm</div>
+              <div><strong>Sleep:</strong> 8 hrs (Excellent)</div>
+              <div><strong>Water:</strong> 2.8 L</div>
+              <div><strong>Energy:</strong> 🔋 High</div>
+              <div><strong>Mood:</strong> 😄 Great</div>
+            </div>
+          </div>
+
+          <!-- Log Entry 2 -->
+          <div class="card card-no-hover" style="margin-bottom: 1rem; border-left: 4px solid #3b82f6;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+              <div>
+                <p style="font-weight: 600; margin-bottom: 0.25rem;">January 13, 2026</p>
+                <p style="font-size: 0.875rem; color: #6b7280;">Yesterday</p>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.875rem;">
+              <div><strong>BP:</strong> 120/78 mmHg</div>
+              <div><strong>Heart Rate:</strong> 72 bpm</div>
+              <div><strong>Sleep:</strong> 7 hrs (Good)</div>
+              <div><strong>Water:</strong> 2.5 L</div>
+              <div><strong>Energy:</strong> ⚡ Moderate</div>
+              <div><strong>Mood:</strong> 🙂 Good</div>
+            </div>
+          </div>
+
+          <!-- Log Entry 3 -->
+          <div class="card card-no-hover" style="margin-bottom: 1rem; border-left: 4px solid #3b82f6;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+              <div>
+                <p style="font-weight: 600; margin-bottom: 0.25rem;">January 12, 2026</p>
+                <p style="font-size: 0.875rem; color: #6b7280;">2 days ago</p>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.875rem;">
+              <div><strong>BP:</strong> 122/80 mmHg</div>
+              <div><strong>Heart Rate:</strong> 74 bpm</div>
+              <div><strong>Sleep:</strong> 6.5 hrs (Fair)</div>
+              <div><strong>Water:</strong> 2.2 L</div>
+              <div><strong>Energy:</strong> 🪫 Low</div>
+              <div><strong>Mood:</strong> 😐 Neutral</div>
+            </div>
+            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem; font-style: italic;">Note: Mild headache in the afternoon</p>
+          </div>
+
+          <!-- Log Entry 4 -->
+          <div class="card card-no-hover" style="margin-bottom: 1rem; border-left: 4px solid #3b82f6;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+              <div>
+                <p style="font-weight: 600; margin-bottom: 0.25rem;">January 11, 2026</p>
+                <p style="font-size: 0.875rem; color: #6b7280;">3 days ago</p>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.875rem;">
+              <div><strong>BP:</strong> 119/77 mmHg</div>
+              <div><strong>Heart Rate:</strong> 71 bpm</div>
+              <div><strong>Sleep:</strong> 7.5 hrs (Good)</div>
+              <div><strong>Water:</strong> 2.6 L</div>
+              <div><strong>Energy:</strong> ⚡ Moderate</div>
+              <div><strong>Mood:</strong> 🙂 Good</div>
+            </div>
+          </div>
+
+          <a href="member-health-log.html" class="btn btn-outline btn-block" style="margin-top: 1rem;">View Full Health History</a>
+        </div>
+      </div>
+
+      <!-- HEALTH TRENDS -->
+      <div class="card" style="margin-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="margin-bottom: 0;">📈 Health Trends (Last 7 Days)</h3>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print Report</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 2rem;">
+          <!-- Sleep Trend -->
+          <div class="card card-no-hover">
+            <h4 style="margin-bottom: 1rem; font-size: 1rem;">😴 Sleep Pattern</h4>
+            <div style="display: flex; align-items: end; gap: 0.25rem; height: 80px; margin-bottom: 0.5rem;">
+              <div style="flex: 1; background: #3b82f6; height: 70%; border-radius: 2px;" title="Mon: 7h"></div>
+              <div style="flex: 1; background: #3b82f6; height: 80%; border-radius: 2px;" title="Tue: 7.5h"></div>
+              <div style="flex: 1; background: #f59e0b; height: 55%; border-radius: 2px;" title="Wed: 6h"></div>
+              <div style="flex: 1; background: #3b82f6; height: 75%; border-radius: 2px;" title="Thu: 7h"></div>
+              <div style="flex: 1; background: #f59e0b; height: 60%; border-radius: 2px;" title="Fri: 6.5h"></div>
+              <div style="flex: 1; background: #3b82f6; height: 70%; border-radius: 2px;" title="Sat: 7h"></div>
+              <div style="flex: 1; background: #10b981; height: 90%; border-radius: 2px;" title="Sun: 8h"></div>
+            </div>
+            <p style="font-size: 0.875rem; color: #6b7280; text-align: center;">Avg: 7.1 hrs/night</p>
+          </div>
+
+          <!-- Water Intake Trend -->
+          <div class="card card-no-hover">
+            <h4 style="margin-bottom: 1rem; font-size: 1rem;">💧 Water Intake</h4>
+            <div style="display: flex; align-items: end; gap: 0.25rem; height: 80px; margin-bottom: 0.5rem;">
+              <div style="flex: 1; background: #3b82f6; height: 75%; border-radius: 2px;" title="Mon: 2.5L"></div>
+              <div style="flex: 1; background: #10b981; height: 85%; border-radius: 2px;" title="Tue: 2.8L"></div>
+              <div style="flex: 1; background: #f59e0b; height: 60%; border-radius: 2px;" title="Wed: 2.0L"></div>
+              <div style="flex: 1; background: #3b82f6; height: 70%; border-radius: 2px;" title="Thu: 2.3L"></div>
+              <div style="flex: 1; background: #3b82f6; height: 80%; border-radius: 2px;" title="Fri: 2.6L"></div>
+              <div style="flex: 1; background: #3b82f6; height: 75%; border-radius: 2px;" title="Sat: 2.5L"></div>
+              <div style="flex: 1; background: #10b981; height: 90%; border-radius: 2px;" title="Sun: 2.8L"></div>
+            </div>
+            <p style="font-size: 0.875rem; color: #6b7280; text-align: center;">Avg: 2.5 L/day</p>
+          </div>
+
+          <!-- Energy Level Trend -->
+          <div class="card card-no-hover">
+            <h4 style="margin-bottom: 1rem; font-size: 1rem;">🔋 Energy Levels</h4>
+            <div style="display: flex; align-items: end; gap: 0.25rem; height: 80px; margin-bottom: 0.5rem;">
+              <div style="flex: 1; background: #3b82f6; height: 70%; border-radius: 2px;" title="Mon: Moderate"></div>
+              <div style="flex: 1; background: #10b981; height: 90%; border-radius: 2px;" title="Tue: High"></div>
+              <div style="flex: 1; background: #f59e0b; height: 50%; border-radius: 2px;" title="Wed: Low"></div>
+              <div style="flex: 1; background: #3b82f6; height: 70%; border-radius: 2px;" title="Thu: Moderate"></div>
+              <div style="flex: 1; background: #3b82f6; height: 75%; border-radius: 2px;" title="Fri: Moderate"></div>
+              <div style="flex: 1; background: #10b981; height: 85%; border-radius: 2px;" title="Sat: High"></div>
+              <div style="flex: 1; background: #10b981; height: 90%; border-radius: 2px;" title="Sun: High"></div>
+            </div>
+            <p style="font-size: 0.875rem; color: #6b7280; text-align: center;">Trending: Improving ↑</p>
+          </div>
+        </div>
+
+        <!-- Weekly Summary -->
+        <div class="card card-no-hover" style="background: linear-gradient(135deg, #010827 0%, #7124be 100%); color: white;">
+          <h4 style="color: white; margin-bottom: 1rem;">📋 Weekly Health Summary</h4>
+          <div class="grid-4">
+            <div style="text-align: center;">
+              <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem;">7/7</p>
+              <p style="font-size: 0.75rem; opacity: 0.9;">Days Logged</p>
+            </div>
+            <div style="text-align: center;">
+              <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem;">119/77</p>
+              <p style="font-size: 0.75rem; opacity: 0.9;">Avg BP</p>
+            </div>
+            <div style="text-align: center;">
+              <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem;">71 bpm</p>
+              <p style="font-size: 0.75rem; opacity: 0.9;">Avg Heart Rate</p>
+            </div>
+            <div style="text-align: center;">
+              <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.25rem;">85%</p>
+              <p style="font-size: 0.75rem; opacity: 0.9;">Health Score</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

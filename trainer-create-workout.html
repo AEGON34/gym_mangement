@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Workout Plan - PowerFit Gym</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="print.css">
+  <style>
+    /* ===== WORKOUT PLAN BUILDER STYLES ===== */
+    
+    /* Split Type Selector */
+    .split-selector {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    
+    .split-option {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    
+    .split-option:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .split-option.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+    
+    /* Day Cards Container */
+    .routine-days-container {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    /* Individual Day Card */
+    .day-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .day-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    
+    .day-card.rest-day {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+    
+    /* Day Card Header */
+    .day-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: white;
+    }
+    
+    .day-card.rest-day .day-card-header {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    
+    .day-number {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .day-badge {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    
+    .day-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+    
+    .day-card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .day-action-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      font-size: 0.875rem;
+    }
+    
+    .day-action-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Workout Type Selector */
+    .workout-type-selector {
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .workout-type-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .workout-type-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    .workout-type-chip {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    
+    .workout-type-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .workout-type-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+    
+    .workout-type-chip.rest {
+      border-color: #f59e0b;
+    }
+    
+    .workout-type-chip.rest.selected {
+      background: #f59e0b;
+      border-color: #f59e0b;
+    }
+    
+    /* Workout Type Icons */
+    .workout-type-chip::before {
+      margin-right: 0.375rem;
+    }
+    
+    .workout-type-chip[data-type="push"]::before { content: "💪"; }
+    .workout-type-chip[data-type="pull"]::before { content: "🏋️"; }
+    .workout-type-chip[data-type="legs"]::before { content: "🦵"; }
+    .workout-type-chip[data-type="chest-triceps"]::before { content: "🎯"; }
+    .workout-type-chip[data-type="back-biceps"]::before { content: "💪"; }
+    .workout-type-chip[data-type="shoulders"]::before { content: "🏅"; }
+    .workout-type-chip[data-type="full-body"]::before { content: "⚡"; }
+    .workout-type-chip[data-type="cardio"]::before { content: "🏃"; }
+    .workout-type-chip[data-type="rest"]::before { content: "😴"; }
+    
+    /* Exercise List Container */
+    .exercise-list-container {
+      padding: 1.25rem;
+    }
+    
+    .exercise-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    
+    .exercise-count {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    
+    .exercise-count strong {
+      color: var(--primary);
+    }
+    
+    /* Individual Exercise Item */
+    .exercise-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    
+    .exercise-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+    }
+    
+    .exercise-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .exercise-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    
+    .exercise-name-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    
+    .exercise-order {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    
+    .exercise-name-input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      background: transparent;
+      transition: all 0.2s;
+    }
+    
+    .exercise-name-input:hover,
+    .exercise-name-input:focus {
+      background: white;
+      border-color: var(--border);
+    }
+    
+    .exercise-remove-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: #fee2e2;
+      color: #ef4444;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.2s;
+    }
+    
+    .exercise-item:hover .exercise-remove-btn {
+      opacity: 1;
+    }
+    
+    .exercise-remove-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+    
+    /* Exercise Details Grid */
+    .exercise-details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+    
+    @media (max-width: 640px) {
+      .exercise-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .exercise-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    
+    .exercise-detail-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+    
+    .exercise-detail-input {
+      padding: 0.5rem 0.625rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      background: white;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .exercise-detail-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    /* Add Exercise Button */
+    .add-exercise-btn {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .add-exercise-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.05);
+    }
+    
+    /* Rest Day Content */
+    .rest-day-content {
+      padding: 2rem;
+      text-align: center;
+      color: #92400e;
+    }
+    
+    .rest-day-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .rest-day-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .rest-day-text {
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+    
+    /* Summary Stats Bar */
+    .plan-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .summary-stat {
+      text-align: center;
+      color: white;
+    }
+    
+    .summary-stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    .summary-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    
+    /* Plan Templates Section */
+    .templates-section {
+      margin-bottom: 2rem;
+    }
+    
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .template-card {
+      padding: 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    
+    .template-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .template-card.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.05);
+    }
+    
+    .template-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .template-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    
+    .template-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Suggested Exercises Dropdown */
+    .suggested-exercises {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+    }
+    
+    .suggested-exercises-title {
+      font-weight: 600;
+      color: #166534;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    
+    .suggested-exercises-title::before {
+      content: "💡";
+    }
+    
+    .suggested-exercise-tag {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      background: white;
+      border: 1px solid #bbf7d0;
+      border-radius: 4px;
+      margin: 0.125rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.75rem;
+    }
+    
+    .suggested-exercise-tag:hover {
+      background: #166534;
+      color: white;
+      border-color: #166534;
+    }
+    
+    /* Action Buttons */
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .form-actions .btn {
+      flex: 1;
+      min-width: 150px;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .day-card-header {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      
+      .day-card-actions {
+        align-self: flex-end;
+      }
+      
+      .workout-type-grid {
+        gap: 0.375rem;
+      }
+      
+      .workout-type-chip {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8125rem;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .form-actions .btn {
+        width: 100%;
+      }
+    }
+    
+    /* Animation for new items */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .day-card, .exercise-item {
+      animation: slideIn 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">🏋️ PowerFit Gym</div>
+      <ul class="nav-links">
+        <li><a href="trainer-dashboard.html">Dashboard</a></li>
+        <li><a href="#">My Members</a></li>
+        <li><a href="#">Schedule</a></li>         
+        <li><a href="member-chat.html">Messages</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">PowerFit</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="trainer-dashboard.html" class="sidebar-link">📊 Dashboard</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link">👥 My Members</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="trainer-create-workout.html" class="sidebar-link active">🏋️ Create Workout</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="trainer-create-diet.html" class="sidebar-link">🥗 Create Diet</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="trainer-log-progress.html" class="sidebar-link">📈 Log Progress</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="member-chat.html" class="sidebar-link">💬 Messages</a>
+      </li>
+      <li class="sidebar-item">
+        <a href="login.html" class="sidebar-link">🚪 Logout</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="flex-between">
+        <div class="breadcrumb">
+          <a href="trainer-dashboard.html">Dashboard</a> / <a href="trainer-member-details.html">Member Details</a> / <span>Create Workout</span>
+        </div>
+        <div class="flex" style="gap: 1rem;">
+          <div class="profile-circle sm">💪</div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.875rem;">John Smith</div>
+            <div style="font-size: 0.75rem; color: #6b7280;">Strength Training Specialist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Create Workout Plan</h1>
+      
+      <div class="card" style="max-width: 1000px;">
+        <form id="workout-plan-form">
+          
+          <!-- PLAN DETAILS SECTION -->
+          <div class="form-section">
+            <h3>📋 Plan Details</h3>
+            
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="plan-name">Plan Name</label>
+                <input type="text" id="plan-name" name="plan-name" placeholder="e.g., Push-Pull-Legs Split" required>
+              </div>
+              <div class="form-group">
+                <label for="duration">Duration (weeks)</label>
+                <input type="number" id="duration" name="duration" placeholder="8" min="1" max="52" value="8" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="plan-description">Description (optional)</label>
+              <textarea id="plan-description" name="plan-description" rows="2" placeholder="Brief description of this workout plan..."></textarea>
+            </div>
+          </div>
+
+          <!-- QUICK TEMPLATES SECTION -->
+          <div class="form-section templates-section">
+            <h3>⚡ Quick Templates</h3>
+            <p style="margin-bottom: 1rem; font-size: 0.875rem;">Select a template to auto-generate your routine structure:</p>
+            
+            <div class="templates-grid">
+              <div class="template-card" data-template="ppl" onclick="loadTemplate('ppl')">
+                <div class="template-icon">💪</div>
+                <div class="template-name">Push-Pull-Legs</div>
+                <div class="template-desc">6-day classic split</div>
+              </div>
+              <div class="template-card" data-template="upper-lower" onclick="loadTemplate('upper-lower')">
+                <div class="template-icon">⚡</div>
+                <div class="template-name">Upper/Lower</div>
+                <div class="template-desc">4-day balanced split</div>
+              </div>
+              <div class="template-card" data-template="bro-split" onclick="loadTemplate('bro-split')">
+                <div class="template-icon">🎯</div>
+                <div class="template-name">Bro Split</div>
+                <div class="template-desc">5-day muscle focus</div>
+              </div>
+              <div class="template-card" data-template="full-body" onclick="loadTemplate('full-body')">
+                <div class="template-icon">🏋️</div>
+                <div class="template-name">Full Body</div>
+                <div class="template-desc">3-day total workout</div>
+              </div>
+              <div class="template-card" data-template="custom" onclick="loadTemplate('custom')">
+                <div class="template-icon">✏️</div>
+                <div class="template-name">Custom</div>
+                <div class="template-desc">Build from scratch</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROUTINE CONFIGURATION -->
+          <div class="form-section">
+            <h3>🗓️ Routine Configuration</h3>
+            
+            <div class="form-group">
+              <label>Select Number of Training Days</label>
+              <div class="split-selector" id="split-selector">
+                <button type="button" class="split-option" data-days="3">3-Day</button>
+                <button type="button" class="split-option" data-days="4">4-Day</button>
+                <button type="button" class="split-option active" data-days="5">5-Day</button>
+                <button type="button" class="split-option" data-days="6">6-Day</button>
+              </div>
+            </div>
+
+            <!-- Plan Summary Stats -->
+            <div class="plan-summary-bar" id="plan-summary">
+              <div class="summary-stat">
+                <div class="summary-stat-value" id="stat-days">5</div>
+                <div class="summary-stat-label">Training Days</div>
+              </div>
+              <div class="summary-stat">
+                <div class="summary-stat-value" id="stat-exercises">0</div>
+                <div class="summary-stat-label">Total Exercises</div>
+              </div>
+              <div class="summary-stat">
+                <div class="summary-stat-value" id="stat-sets">0</div>
+                <div class="summary-stat-label">Total Sets</div>
+              </div>
+              <div class="summary-stat">
+                <div class="summary-stat-value" id="stat-duration">~0</div>
+                <div class="summary-stat-label">Est. Duration/Day</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROUTINE DAYS -->
+          <div class="form-section">
+            <h3>🏋️ Routine Days</h3>
+            <p style="margin-bottom: 1.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+              Configure each training day. The routine repeats weekly starting from the member's first workout day.
+            </p>
+            
+            <div class="routine-days-container" id="routine-days-container">
+              
+              <!-- DAY 1 - PUSH -->
+              <div class="day-card" data-day="1">
+                <div class="day-card-header">
+                  <div class="day-number">
+                    <div class="day-badge">1</div>
+                    <div class="day-title">Day 1</div>
+                  </div>
+                  <div class="day-card-actions">
+                    <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(1)">📋</button>
+                    <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(1)">🗑️</button>
+                  </div>
+                </div>
+                
+                <div class="workout-type-selector">
+                  <div class="workout-type-label">Workout Type</div>
+                  <div class="workout-type-grid">
+                    <span class="workout-type-chip selected" data-type="push" onclick="selectWorkoutType(1, 'push')">Push</span>
+                    <span class="workout-type-chip" data-type="pull" onclick="selectWorkoutType(1, 'pull')">Pull</span>
+                    <span class="workout-type-chip" data-type="legs" onclick="selectWorkoutType(1, 'legs')">Legs</span>
+                    <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(1, 'chest-triceps')">Chest + Triceps</span>
+                    <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(1, 'back-biceps')">Back + Biceps</span>
+                    <span class="workout-type-chip" data-type="shoulders" onclick="selectWorkoutType(1, 'shoulders')">Shoulders</span>
+                    <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(1, 'full-body')">Full Body</span>
+                    <span class="workout-type-chip" data-type="cardio" onclick="selectWorkoutType(1, 'cardio')">Cardio</span>
+                    <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(1, 'rest')">Rest</span>
+                  </div>
+                  
+                  <div class="suggested-exercises" id="suggested-1">
+                    <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Bench Press')">Bench Press</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Incline Dumbbell Press')">Incline Dumbbell Press</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Overhead Press')">Overhead Press</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Cable Flyes')">Cable Flyes</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Tricep Pushdowns')">Tricep Pushdowns</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(1, 'Dips')">Dips</span>
+                  </div>
+                </div>
+                
+                <div class="exercise-list-container" id="exercises-day-1">
+                  <div class="exercise-list-header">
+                    <span class="exercise-count"><strong>4</strong> exercises</span>
+                  </div>
+                  
+                  <!-- Exercise 1 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">1</div>
+                        <input type="text" class="exercise-name-input" value="Bench Press" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="8-10" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="80" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120" selected>120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 2 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">2</div>
+                        <input type="text" class="exercise-name-input" value="Incline Dumbbell Press" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="10-12" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="30" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90" selected>90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 3 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">3</div>
+                        <input type="text" class="exercise-name-input" value="Overhead Press" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="8-10" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="40" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120" selected>120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 4 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">4</div>
+                        <input type="text" class="exercise-name-input" value="Tricep Pushdowns" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="12-15" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="25" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="add-exercise-btn" onclick="addExercise(1)">
+                    <span>+</span> Add Exercise
+                  </button>
+                </div>
+              </div>
+              
+              <!-- DAY 2 - PULL -->
+              <div class="day-card" data-day="2">
+                <div class="day-card-header">
+                  <div class="day-number">
+                    <div class="day-badge">2</div>
+                    <div class="day-title">Day 2</div>
+                  </div>
+                  <div class="day-card-actions">
+                    <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(2)">📋</button>
+                    <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(2)">🗑️</button>
+                  </div>
+                </div>
+                
+                <div class="workout-type-selector">
+                  <div class="workout-type-label">Workout Type</div>
+                  <div class="workout-type-grid">
+                    <span class="workout-type-chip" data-type="push" onclick="selectWorkoutType(2, 'push')">Push</span>
+                    <span class="workout-type-chip selected" data-type="pull" onclick="selectWorkoutType(2, 'pull')">Pull</span>
+                    <span class="workout-type-chip" data-type="legs" onclick="selectWorkoutType(2, 'legs')">Legs</span>
+                    <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(2, 'chest-triceps')">Chest + Triceps</span>
+                    <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(2, 'back-biceps')">Back + Biceps</span>
+                    <span class="workout-type-chip" data-type="shoulders" onclick="selectWorkoutType(2, 'shoulders')">Shoulders</span>
+                    <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(2, 'full-body')">Full Body</span>
+                    <span class="workout-type-chip" data-type="cardio" onclick="selectWorkoutType(2, 'cardio')">Cardio</span>
+                    <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(2, 'rest')">Rest</span>
+                  </div>
+                  
+                  <div class="suggested-exercises" id="suggested-2">
+                    <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Deadlifts')">Deadlifts</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Pull-Ups')">Pull-Ups</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Barbell Rows')">Barbell Rows</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Lat Pulldowns')">Lat Pulldowns</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Face Pulls')">Face Pulls</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(2, 'Bicep Curls')">Bicep Curls</span>
+                  </div>
+                </div>
+                
+                <div class="exercise-list-container" id="exercises-day-2">
+                  <div class="exercise-list-header">
+                    <span class="exercise-count"><strong>4</strong> exercises</span>
+                  </div>
+                  
+                  <!-- Exercise 1 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">1</div>
+                        <input type="text" class="exercise-name-input" value="Deadlifts" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="5-6" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="100" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180" selected>180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 2 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">2</div>
+                        <input type="text" class="exercise-name-input" value="Pull-Ups" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="8-10" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="0" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90" selected>90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 3 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">3</div>
+                        <input type="text" class="exercise-name-input" value="Barbell Rows" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="8-10" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="60" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120" selected>120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 4 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">4</div>
+                        <input type="text" class="exercise-name-input" value="Bicep Curls" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="10-12" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="15" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="add-exercise-btn" onclick="addExercise(2)">
+                    <span>+</span> Add Exercise
+                  </button>
+                </div>
+              </div>
+              
+              <!-- DAY 3 - LEGS -->
+              <div class="day-card" data-day="3">
+                <div class="day-card-header">
+                  <div class="day-number">
+                    <div class="day-badge">3</div>
+                    <div class="day-title">Day 3</div>
+                  </div>
+                  <div class="day-card-actions">
+                    <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(3)">📋</button>
+                    <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(3)">🗑️</button>
+                  </div>
+                </div>
+                
+                <div class="workout-type-selector">
+                  <div class="workout-type-label">Workout Type</div>
+                  <div class="workout-type-grid">
+                    <span class="workout-type-chip" data-type="push" onclick="selectWorkoutType(3, 'push')">Push</span>
+                    <span class="workout-type-chip" data-type="pull" onclick="selectWorkoutType(3, 'pull')">Pull</span>
+                    <span class="workout-type-chip selected" data-type="legs" onclick="selectWorkoutType(3, 'legs')">Legs</span>
+                    <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(3, 'chest-triceps')">Chest + Triceps</span>
+                    <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(3, 'back-biceps')">Back + Biceps</span>
+                    <span class="workout-type-chip" data-type="shoulders" onclick="selectWorkoutType(3, 'shoulders')">Shoulders</span>
+                    <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(3, 'full-body')">Full Body</span>
+                    <span class="workout-type-chip" data-type="cardio" onclick="selectWorkoutType(3, 'cardio')">Cardio</span>
+                    <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(3, 'rest')">Rest</span>
+                  </div>
+                  
+                  <div class="suggested-exercises" id="suggested-3">
+                    <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Squats')">Squats</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Leg Press')">Leg Press</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Romanian Deadlifts')">Romanian Deadlifts</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Leg Curls')">Leg Curls</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Leg Extensions')">Leg Extensions</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(3, 'Calf Raises')">Calf Raises</span>
+                  </div>
+                </div>
+                
+                <div class="exercise-list-container" id="exercises-day-3">
+                  <div class="exercise-list-header">
+                    <span class="exercise-count"><strong>4</strong> exercises</span>
+                  </div>
+                  
+                  <!-- Exercise 1 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">1</div>
+                        <input type="text" class="exercise-name-input" value="Squats" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="6-8" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="100" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180" selected>180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 2 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">2</div>
+                        <input type="text" class="exercise-name-input" value="Leg Press" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="10-12" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="150" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90" selected>90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 3 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">3</div>
+                        <input type="text" class="exercise-name-input" value="Romanian Deadlifts" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="10-12" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="60" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90" selected>90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 4 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">4</div>
+                        <input type="text" class="exercise-name-input" value="Calf Raises" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="15-20" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="40" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="add-exercise-btn" onclick="addExercise(3)">
+                    <span>+</span> Add Exercise
+                  </button>
+                </div>
+              </div>
+              
+              <!-- DAY 4 - SHOULDERS -->
+              <div class="day-card" data-day="4">
+                <div class="day-card-header">
+                  <div class="day-number">
+                    <div class="day-badge">4</div>
+                    <div class="day-title">Day 4</div>
+                  </div>
+                  <div class="day-card-actions">
+                    <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(4)">📋</button>
+                    <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(4)">🗑️</button>
+                  </div>
+                </div>
+                
+                <div class="workout-type-selector">
+                  <div class="workout-type-label">Workout Type</div>
+                  <div class="workout-type-grid">
+                    <span class="workout-type-chip" data-type="push" onclick="selectWorkoutType(4, 'push')">Push</span>
+                    <span class="workout-type-chip" data-type="pull" onclick="selectWorkoutType(4, 'pull')">Pull</span>
+                    <span class="workout-type-chip" data-type="legs" onclick="selectWorkoutType(4, 'legs')">Legs</span>
+                    <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(4, 'chest-triceps')">Chest + Triceps</span>
+                    <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(4, 'back-biceps')">Back + Biceps</span>
+                    <span class="workout-type-chip selected" data-type="shoulders" onclick="selectWorkoutType(4, 'shoulders')">Shoulders</span>
+                    <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(4, 'full-body')">Full Body</span>
+                    <span class="workout-type-chip" data-type="cardio" onclick="selectWorkoutType(4, 'cardio')">Cardio</span>
+                    <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(4, 'rest')">Rest</span>
+                  </div>
+                  
+                  <div class="suggested-exercises" id="suggested-4">
+                    <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Military Press')">Military Press</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Lateral Raises')">Lateral Raises</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Front Raises')">Front Raises</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Rear Delt Flyes')">Rear Delt Flyes</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Shrugs')">Shrugs</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(4, 'Arnold Press')">Arnold Press</span>
+                  </div>
+                </div>
+                
+                <div class="exercise-list-container" id="exercises-day-4">
+                  <div class="exercise-list-header">
+                    <span class="exercise-count"><strong>4</strong> exercises</span>
+                  </div>
+                  
+                  <!-- Exercise 1 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">1</div>
+                        <input type="text" class="exercise-name-input" value="Military Press" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="8-10" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="40" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90">90</option>
+                          <option value="120" selected>120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 2 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">2</div>
+                        <input type="text" class="exercise-name-input" value="Lateral Raises" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="12-15" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="10" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 3 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">3</div>
+                        <input type="text" class="exercise-name-input" value="Rear Delt Flyes" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="12-15" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="8" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 4 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">4</div>
+                        <input type="text" class="exercise-name-input" value="Shrugs" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="4" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Reps</span>
+                        <input type="text" class="exercise-detail-input" value="12-15" placeholder="8-10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Weight (kg)</span>
+                        <input type="number" class="exercise-detail-input" value="30" min="0" step="0.5">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60" selected>60</option>
+                          <option value="90">90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="add-exercise-btn" onclick="addExercise(4)">
+                    <span>+</span> Add Exercise
+                  </button>
+                </div>
+              </div>
+              
+              <!-- DAY 5 - CARDIO -->
+              <div class="day-card" data-day="5">
+                <div class="day-card-header">
+                  <div class="day-number">
+                    <div class="day-badge">5</div>
+                    <div class="day-title">Day 5</div>
+                  </div>
+                  <div class="day-card-actions">
+                    <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(5)">📋</button>
+                    <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(5)">🗑️</button>
+                  </div>
+                </div>
+                
+                <div class="workout-type-selector">
+                  <div class="workout-type-label">Workout Type</div>
+                  <div class="workout-type-grid">
+                    <span class="workout-type-chip" data-type="push" onclick="selectWorkoutType(5, 'push')">Push</span>
+                    <span class="workout-type-chip" data-type="pull" onclick="selectWorkoutType(5, 'pull')">Pull</span>
+                    <span class="workout-type-chip" data-type="legs" onclick="selectWorkoutType(5, 'legs')">Legs</span>
+                    <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(5, 'chest-triceps')">Chest + Triceps</span>
+                    <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(5, 'back-biceps')">Back + Biceps</span>
+                    <span class="workout-type-chip" data-type="shoulders" onclick="selectWorkoutType(5, 'shoulders')">Shoulders</span>
+                    <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(5, 'full-body')">Full Body</span>
+                    <span class="workout-type-chip selected" data-type="cardio" onclick="selectWorkoutType(5, 'cardio')">Cardio</span>
+                    <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(5, 'rest')">Rest</span>
+                  </div>
+                  
+                  <div class="suggested-exercises" id="suggested-5">
+                    <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'Treadmill Run')">Treadmill Run</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'Cycling')">Cycling</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'Rowing Machine')">Rowing Machine</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'Stair Climber')">Stair Climber</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'Jump Rope')">Jump Rope</span>
+                    <span class="suggested-exercise-tag" onclick="addSuggestedExercise(5, 'HIIT Circuit')">HIIT Circuit</span>
+                  </div>
+                </div>
+                
+                <div class="exercise-list-container" id="exercises-day-5">
+                  <div class="exercise-list-header">
+                    <span class="exercise-count"><strong>3</strong> exercises</span>
+                  </div>
+                  
+                  <!-- Exercise 1 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">1</div>
+                        <input type="text" class="exercise-name-input" value="Treadmill Run" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="1" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Duration</span>
+                        <input type="text" class="exercise-detail-input" value="20 min" placeholder="20 min">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Speed</span>
+                        <input type="text" class="exercise-detail-input" value="8 km/h" placeholder="Speed">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Incline</span>
+                        <input type="text" class="exercise-detail-input" value="2%" placeholder="Incline">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 2 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">2</div>
+                        <input type="text" class="exercise-name-input" value="Rowing Machine" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Sets</span>
+                        <input type="number" class="exercise-detail-input" value="1" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Duration</span>
+                        <input type="text" class="exercise-detail-input" value="15 min" placeholder="15 min">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Resistance</span>
+                        <input type="text" class="exercise-detail-input" value="Level 6" placeholder="Level">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest (sec)</span>
+                        <select class="exercise-detail-input">
+                          <option value="60">60</option>
+                          <option value="90" selected>90</option>
+                          <option value="120">120</option>
+                          <option value="180">180</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Exercise 3 -->
+                  <div class="exercise-item">
+                    <div class="exercise-item-header">
+                      <div class="exercise-name-wrapper">
+                        <div class="exercise-order">3</div>
+                        <input type="text" class="exercise-name-input" value="HIIT Circuit" placeholder="Exercise name">
+                      </div>
+                      <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+                    </div>
+                    <div class="exercise-details-grid">
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rounds</span>
+                        <input type="number" class="exercise-detail-input" value="5" min="1" max="10">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Work</span>
+                        <input type="text" class="exercise-detail-input" value="30 sec" placeholder="30 sec">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Rest</span>
+                        <input type="text" class="exercise-detail-input" value="30 sec" placeholder="30 sec">
+                      </div>
+                      <div class="exercise-detail-item">
+                        <span class="exercise-detail-label">Intensity</span>
+                        <input type="text" class="exercise-detail-input" value="High" placeholder="Intensity">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <button type="button" class="add-exercise-btn" onclick="addExercise(5)">
+                    <span>+</span> Add Exercise
+                  </button>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+
+          <!-- MEMBER ASSIGNMENT INFO -->
+          <div class="form-section">
+            <h3>📌 Member Assignment</h3>
+            <div class="card card-no-hover" style="background: #f0f9ff; border-color: #bae6fd;">
+              <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="font-size: 2rem;">💡</div>
+                <div>
+                  <h4 style="color: #0369a1; margin-bottom: 0.5rem;">How Routine Days Work</h4>
+                  <ul style="color: #0369a1; font-size: 0.875rem; margin: 0; padding-left: 1.25rem; line-height: 1.8;">
+                    <li><strong>Day 1</strong> starts on the member's first workout day (any day they choose)</li>
+                    <li>Subsequent days follow sequentially (Day 2, Day 3, etc.)</li>
+                    <li>Rest days marked in the plan are automatically scheduled</li>
+                    <li>The routine repeats weekly once all days are completed</li>
+                    <li>Members can start any day of the week - no fixed schedule required</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">💾 Save Workout Plan</button>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="saveAsTemplate()">📋 Save as Template</button>
+            <button type="button" class="btn btn-outline btn-lg" onclick="previewPlan()">👁️ Preview</button>
+            <a href="trainer-member-details.html" class="btn btn-outline btn-lg" style="text-align: center;">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===== WORKOUT PLAN DATA MODEL =====
+    const workoutPlanData = {
+      planName: '',
+      duration: 8,
+      description: '',
+      totalDays: 5,
+      days: []
+    };
+
+    // Suggested exercises per workout type
+    const exerciseSuggestions = {
+      'push': ['Bench Press', 'Incline Dumbbell Press', 'Overhead Press', 'Cable Flyes', 'Tricep Pushdowns', 'Dips', 'Skull Crushers', 'Dumbbell Flyes'],
+      'pull': ['Deadlifts', 'Pull-Ups', 'Barbell Rows', 'Lat Pulldowns', 'Face Pulls', 'Bicep Curls', 'Hammer Curls', 'Cable Rows'],
+      'legs': ['Squats', 'Leg Press', 'Romanian Deadlifts', 'Leg Curls', 'Leg Extensions', 'Calf Raises', 'Lunges', 'Hip Thrusts'],
+      'chest-triceps': ['Bench Press', 'Incline Press', 'Cable Flyes', 'Dips', 'Tricep Pushdowns', 'Skull Crushers', 'Close-Grip Bench', 'Pec Deck'],
+      'back-biceps': ['Deadlifts', 'Barbell Rows', 'Pull-Ups', 'Lat Pulldowns', 'Bicep Curls', 'Hammer Curls', 'Preacher Curls', 'Face Pulls'],
+      'shoulders': ['Military Press', 'Lateral Raises', 'Front Raises', 'Rear Delt Flyes', 'Shrugs', 'Arnold Press', 'Upright Rows', 'Cable Lateral Raises'],
+      'full-body': ['Squats', 'Deadlifts', 'Bench Press', 'Rows', 'Overhead Press', 'Pull-Ups', 'Lunges', 'Planks'],
+      'cardio': ['Treadmill Run', 'Cycling', 'Rowing Machine', 'Stair Climber', 'Jump Rope', 'HIIT Circuit', 'Elliptical', 'Swimming'],
+      'rest': []
+    };
+
+    // Template configurations
+    const templates = {
+      'ppl': {
+        name: 'Push-Pull-Legs',
+        days: 6,
+        config: [
+          { type: 'push' },
+          { type: 'pull' },
+          { type: 'legs' },
+          { type: 'push' },
+          { type: 'pull' },
+          { type: 'legs' }
+        ]
+      },
+      'upper-lower': {
+        name: 'Upper/Lower Split',
+        days: 4,
+        config: [
+          { type: 'push' },
+          { type: 'legs' },
+          { type: 'pull' },
+          { type: 'legs' }
+        ]
+      },
+      'bro-split': {
+        name: 'Bro Split',
+        days: 5,
+        config: [
+          { type: 'chest-triceps' },
+          { type: 'back-biceps' },
+          { type: 'shoulders' },
+          { type: 'legs' },
+          { type: 'cardio' }
+        ]
+      },
+      'full-body': {
+        name: 'Full Body',
+        days: 3,
+        config: [
+          { type: 'full-body' },
+          { type: 'full-body' },
+          { type: 'full-body' }
+        ]
+      },
+      'custom': {
+        name: 'Custom',
+        days: 5,
+        config: []
+      }
+    };
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeSplitSelector();
+      updateStats();
+    });
+
+    // ===== SPLIT SELECTOR =====
+    function initializeSplitSelector() {
+      const buttons = document.querySelectorAll('.split-option');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          buttons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const days = parseInt(this.dataset.days);
+          updateRoutineDays(days);
+        });
+      });
+    }
+
+    function updateRoutineDays(numDays) {
+      workoutPlanData.totalDays = numDays;
+      const container = document.getElementById('routine-days-container');
+      const currentDays = container.querySelectorAll('.day-card').length;
+      
+      if (numDays > currentDays) {
+        // Add new days
+        for (let i = currentDays + 1; i <= numDays; i++) {
+          addNewDayCard(i);
+        }
+      } else if (numDays < currentDays) {
+        // Remove extra days
+        const dayCards = container.querySelectorAll('.day-card');
+        for (let i = currentDays - 1; i >= numDays; i--) {
+          dayCards[i].remove();
+        }
+      }
+      
+      updateStats();
+    }
+
+    function addNewDayCard(dayNum) {
+      const container = document.getElementById('routine-days-container');
+      const dayCard = document.createElement('div');
+      dayCard.className = 'day-card';
+      dayCard.dataset.day = dayNum;
+      
+      dayCard.innerHTML = `
+        <div class="day-card-header">
+          <div class="day-number">
+            <div class="day-badge">${dayNum}</div>
+            <div class="day-title">Day ${dayNum}</div>
+          </div>
+          <div class="day-card-actions">
+            <button type="button" class="day-action-btn" title="Duplicate Day" onclick="duplicateDay(${dayNum})">📋</button>
+            <button type="button" class="day-action-btn" title="Clear Day" onclick="clearDay(${dayNum})">🗑️</button>
+          </div>
+        </div>
+        
+        <div class="workout-type-selector">
+          <div class="workout-type-label">Workout Type</div>
+          <div class="workout-type-grid">
+            <span class="workout-type-chip" data-type="push" onclick="selectWorkoutType(${dayNum}, 'push')">Push</span>
+            <span class="workout-type-chip" data-type="pull" onclick="selectWorkoutType(${dayNum}, 'pull')">Pull</span>
+            <span class="workout-type-chip" data-type="legs" onclick="selectWorkoutType(${dayNum}, 'legs')">Legs</span>
+            <span class="workout-type-chip" data-type="chest-triceps" onclick="selectWorkoutType(${dayNum}, 'chest-triceps')">Chest + Triceps</span>
+            <span class="workout-type-chip" data-type="back-biceps" onclick="selectWorkoutType(${dayNum}, 'back-biceps')">Back + Biceps</span>
+            <span class="workout-type-chip" data-type="shoulders" onclick="selectWorkoutType(${dayNum}, 'shoulders')">Shoulders</span>
+            <span class="workout-type-chip" data-type="full-body" onclick="selectWorkoutType(${dayNum}, 'full-body')">Full Body</span>
+            <span class="workout-type-chip" data-type="cardio" onclick="selectWorkoutType(${dayNum}, 'cardio')">Cardio</span>
+            <span class="workout-type-chip rest" data-type="rest" onclick="selectWorkoutType(${dayNum}, 'rest')">Rest</span>
+          </div>
+          
+          <div class="suggested-exercises" id="suggested-${dayNum}" style="display: none;">
+            <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+          </div>
+        </div>
+        
+        <div class="exercise-list-container" id="exercises-day-${dayNum}">
+          <div class="exercise-list-header">
+            <span class="exercise-count"><strong>0</strong> exercises</span>
+          </div>
+          
+          <button type="button" class="add-exercise-btn" onclick="addExercise(${dayNum})">
+            <span>+</span> Add Exercise
+          </button>
+        </div>
+      `;
+      
+      container.appendChild(dayCard);
+    }
+
+    // ===== WORKOUT TYPE SELECTION =====
+    function selectWorkoutType(dayNum, type) {
+      const dayCard = document.querySelector(`.day-card[data-day="${dayNum}"]`);
+      const chips = dayCard.querySelectorAll('.workout-type-chip');
+      
+      chips.forEach(chip => chip.classList.remove('selected'));
+      dayCard.querySelector(`[data-type="${type}"]`).classList.add('selected');
+      
+      // Update suggested exercises
+      updateSuggestedExercises(dayNum, type);
+      
+      // Handle rest day UI
+      if (type === 'rest') {
+        dayCard.classList.add('rest-day');
+        showRestDayContent(dayNum);
+      } else {
+        dayCard.classList.remove('rest-day');
+        hideRestDayContent(dayNum);
+      }
+      
+      updateStats();
+    }
+
+    function updateSuggestedExercises(dayNum, type) {
+      const suggestedContainer = document.getElementById(`suggested-${dayNum}`);
+      const suggestions = exerciseSuggestions[type] || [];
+      
+      if (suggestions.length === 0) {
+        suggestedContainer.style.display = 'none';
+        return;
+      }
+      
+      suggestedContainer.style.display = 'block';
+      suggestedContainer.innerHTML = `
+        <div class="suggested-exercises-title">Suggested Exercises (click to add)</div>
+        ${suggestions.map(ex => `<span class="suggested-exercise-tag" onclick="addSuggestedExercise(${dayNum}, '${ex}')">${ex}</span>`).join('')}
+      `;
+    }
+
+    function showRestDayContent(dayNum) {
+      const exerciseContainer = document.getElementById(`exercises-day-${dayNum}`);
+      exerciseContainer.innerHTML = `
+        <div class="rest-day-content">
+          <div class="rest-day-icon">😴</div>
+          <div class="rest-day-title">Rest Day</div>
+          <div class="rest-day-text">Recovery is essential for muscle growth. Take this day to rest and recover.</div>
+        </div>
+      `;
+    }
+
+    function hideRestDayContent(dayNum) {
+      const exerciseContainer = document.getElementById(`exercises-day-${dayNum}`);
+      if (exerciseContainer.querySelector('.rest-day-content')) {
+        exerciseContainer.innerHTML = `
+          <div class="exercise-list-header">
+            <span class="exercise-count"><strong>0</strong> exercises</span>
+          </div>
+          <button type="button" class="add-exercise-btn" onclick="addExercise(${dayNum})">
+            <span>+</span> Add Exercise
+          </button>
+        `;
+      }
+    }
+
+    // ===== EXERCISE MANAGEMENT =====
+    function addExercise(dayNum, exerciseName = '') {
+      const container = document.getElementById(`exercises-day-${dayNum}`);
+      const addButton = container.querySelector('.add-exercise-btn');
+      const exerciseItems = container.querySelectorAll('.exercise-item');
+      const orderNum = exerciseItems.length + 1;
+      
+      const exerciseItem = document.createElement('div');
+      exerciseItem.className = 'exercise-item';
+      exerciseItem.innerHTML = `
+        <div class="exercise-item-header">
+          <div class="exercise-name-wrapper">
+            <div class="exercise-order">${orderNum}</div>
+            <input type="text" class="exercise-name-input" value="${exerciseName}" placeholder="Exercise name">
+          </div>
+          <button type="button" class="exercise-remove-btn" onclick="removeExercise(this)">✕</button>
+        </div>
+        <div class="exercise-details-grid">
+          <div class="exercise-detail-item">
+            <span class="exercise-detail-label">Sets</span>
+            <input type="number" class="exercise-detail-input" value="3" min="1" max="10">
+          </div>
+          <div class="exercise-detail-item">
+            <span class="exercise-detail-label">Reps</span>
+            <input type="text" class="exercise-detail-input" value="10-12" placeholder="8-10">
+          </div>
+          <div class="exercise-detail-item">
+            <span class="exercise-detail-label">Weight (kg)</span>
+            <input type="number" class="exercise-detail-input" value="0" min="0" step="0.5">
+          </div>
+          <div class="exercise-detail-item">
+            <span class="exercise-detail-label">Rest (sec)</span>
+            <select class="exercise-detail-input">
+              <option value="60">60</option>
+              <option value="90" selected>90</option>
+              <option value="120">120</option>
+              <option value="180">180</option>
+            </select>
+          </div>
+        </div>
+      `;
+      
+      container.insertBefore(exerciseItem, addButton);
+      updateExerciseCount(dayNum);
+      updateStats();
+    }
+
+    function addSuggestedExercise(dayNum, exerciseName) {
+      addExercise(dayNum, exerciseName);
+    }
+
+    function removeExercise(btn) {
+      const exerciseItem = btn.closest('.exercise-item');
+      const container = exerciseItem.closest('.exercise-list-container');
+      const dayNum = container.id.replace('exercises-day-', '');
+      
+      exerciseItem.remove();
+      renumberExercises(dayNum);
+      updateExerciseCount(dayNum);
+      updateStats();
+    }
+
+    function renumberExercises(dayNum) {
+      const container = document.getElementById(`exercises-day-${dayNum}`);
+      const exercises = container.querySelectorAll('.exercise-item');
+      
+      exercises.forEach((exercise, index) => {
+        exercise.querySelector('.exercise-order').textContent = index + 1;
+      });
+    }
+
+    function updateExerciseCount(dayNum) {
+      const container = document.getElementById(`exercises-day-${dayNum}`);
+      const count = container.querySelectorAll('.exercise-item').length;
+      const countElement = container.querySelector('.exercise-count strong');
+      if (countElement) {
+        countElement.textContent = count;
+      }
+    }
+
+    // ===== DAY ACTIONS =====
+    function duplicateDay(dayNum) {
+      alert(`Day ${dayNum} would be duplicated in a full implementation.`);
+    }
+
+    function clearDay(dayNum) {
+      if (confirm(`Are you sure you want to clear all exercises from Day ${dayNum}?`)) {
+        const container = document.getElementById(`exercises-day-${dayNum}`);
+        const exercises = container.querySelectorAll('.exercise-item');
+        exercises.forEach(ex => ex.remove());
+        updateExerciseCount(dayNum);
+        updateStats();
+      }
+    }
+
+    // ===== TEMPLATE LOADING =====
+    function loadTemplate(templateId) {
+      const template = templates[templateId];
+      if (!template) return;
+      
+      // Update template card selection
+      document.querySelectorAll('.template-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      document.querySelector(`[data-template="${templateId}"]`).classList.add('selected');
+      
+      // Update split selector
+      const splitButtons = document.querySelectorAll('.split-option');
+      splitButtons.forEach(btn => btn.classList.remove('active'));
+      const matchingButton = document.querySelector(`.split-option[data-days="${template.days}"]`);
+      if (matchingButton) matchingButton.classList.add('active');
+      
+      // Update routine days
+      updateRoutineDays(template.days);
+      
+      // Apply workout types for template
+      if (template.config.length > 0) {
+        template.config.forEach((dayConfig, index) => {
+          selectWorkoutType(index + 1, dayConfig.type);
+        });
+      }
+      
+      // Update plan name suggestion
+      const planNameInput = document.getElementById('plan-name');
+      if (!planNameInput.value) {
+        planNameInput.placeholder = `e.g., ${template.name} Routine`;
+      }
+    }
+
+    // ===== STATS UPDATE =====
+    function updateStats() {
+      const dayCards = document.querySelectorAll('.day-card');
+      let totalExercises = 0;
+      let totalSets = 0;
+      let trainingDays = 0;
+      
+      dayCards.forEach(card => {
+        if (!card.classList.contains('rest-day')) {
+          trainingDays++;
+          const exercises = card.querySelectorAll('.exercise-item');
+          totalExercises += exercises.length;
+          
+          exercises.forEach(ex => {
+            const setsInput = ex.querySelector('.exercise-detail-input[type="number"]');
+            if (setsInput) {
+              totalSets += parseInt(setsInput.value) || 0;
+            }
+          });
+        }
+      });
+      
+      // Estimate duration (assume ~3 min per set average)
+      const estDuration = Math.round((totalSets * 3) / trainingDays) || 0;
+      
+      document.getElementById('stat-days').textContent = dayCards.length;
+      document.getElementById('stat-exercises').textContent = totalExercises;
+      document.getElementById('stat-sets').textContent = totalSets;
+      document.getElementById('stat-duration').textContent = `~${estDuration} min`;
+    }
+
+    // ===== FORM ACTIONS =====
+    function saveAsTemplate() {
+      const planName = document.getElementById('plan-name').value;
+      if (!planName) {
+        alert('Please enter a plan name before saving as template.');
+        return;
+      }
+      alert(`"${planName}" would be saved as a reusable template.`);
+    }
+
+    function previewPlan() {
+      alert('Plan preview would open in a modal or new page.');
+    }
+
+    // Form submission
+    document.getElementById('workout-plan-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Collect form data
+      const planData = collectFormData();
+      console.log('Workout Plan Data:', planData);
+      
+      alert('Workout plan saved successfully!');
+    });
+
+    function collectFormData() {
+      const data = {
+        planName: document.getElementById('plan-name').value,
+        duration: parseInt(document.getElementById('duration').value),
+        description: document.getElementById('plan-description').value,
+        days: []
+      };
+      
+      const dayCards = document.querySelectorAll('.day-card');
+      dayCards.forEach((card, index) => {
+        const dayNum = index + 1;
+        const selectedType = card.querySelector('.workout-type-chip.selected');
+        const workoutType = selectedType ? selectedType.dataset.type : 'rest';
+        
+        const dayData = {
+          dayNumber: dayNum,
+          workoutType: workoutType,
+          exercises: []
+        };
+        
+        if (workoutType !== 'rest') {
+          const exercises = card.querySelectorAll('.exercise-item');
+          exercises.forEach((ex, exIndex) => {
+            const inputs = ex.querySelectorAll('input, select');
+            dayData.exercises.push({
+              order: exIndex + 1,
+              name: inputs[0]?.value || '',
+              sets: parseInt(inputs[1]?.value) || 0,
+              reps: inputs[2]?.value || '',
+              weight: parseFloat(inputs[3]?.value) || 0,
+              rest: parseInt(inputs[4]?.value) || 90
+            });
+          });
+        }
+        
+        data.days.push(dayData);
+      });
+      
+      return data;
+    }
+  </script>
+</body>
+</html>
